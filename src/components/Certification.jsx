@@ -30,22 +30,22 @@ export default function Certification() {
 
   return (
     <section id="certification" className="pt-10 pb-24 bg-section">
-      <div className="max-w-6xl mx-auto px-4 pt-20">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-extrabold mb-3 text-ink">
+      <div className="max-w-6xl px-4 pt-20 mx-auto">
+        <div className="mb-12 text-center">
+          <h2 className="mb-3 text-3xl font-extrabold md:text-4xl text-ink">
             Awards & Certifications
           </h2>
-          <span className="inline-block w-20 h-1 bg-ink mb-6 rounded"></span>
-          <p className="text-ink/70 max-w-2xl mx-auto leading-relaxed">
+          <span className="inline-block w-20 h-1 mb-6 rounded bg-ink"></span>
+          <p className="max-w-2xl mx-auto leading-relaxed text-ink/70">
             Recognition and certifications that validate my skills and commitment to excellent, modern web development.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
           {awards.map((award, index) => (
             <article
               key={index}
-              className="group bg-surface text-ink rounded-xl shadow-md hover:shadow-lg transition overflow-hidden cursor-pointer"
+              className="overflow-hidden transition shadow-md cursor-pointer group bg-surface text-ink rounded-xl hover:shadow-lg"
               onClick={() => handleOpen(award)}
               role="button"
               aria-label={`Open details for ${award.title}`}
@@ -60,43 +60,43 @@ export default function Certification() {
                     onError={(e) => (e.currentTarget.style.opacity = "0.2")}
                   />
                 ) : (
-                  <div className="w-full h-full flex items-center justify-center text-ink/50">
+                  <div className="flex items-center justify-center w-full h-full text-ink/50">
                     <svg width="48" height="48" viewBox="0 0 24 24" className="opacity-70">
                       <path fill="currentColor" d="M17 3H7a2 2 0 0 0-2 2v12l7-3l7 3V5a2 2 0 0 0-2-2Z" />
                     </svg>
                   </div>
                 )}
-                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/5 transition-colors"></div>
+                <div className="absolute inset-0 transition-colors bg-black/0 group-hover:bg-black/5"></div>
               </div>
 
               <div className="p-6">
                 <h3 className="text-xl font-semibold text-ink">{award.title}</h3>
-                <div className="text-primary font-medium mt-1">{award.organization}</div>
-                <div className="text-sm text-ink/60 mt-1">{award.date}</div>
-                <p className="text-ink/80 text-sm leading-relaxed mt-3 line-clamp-3">
+                <div className="mt-1 font-medium text-primary">{award.organization}</div>
+                <div className="mt-1 text-sm text-ink/60">{award.date}</div>
+                <p className="mt-3 text-sm leading-relaxed text-ink/80 line-clamp-3">
                   {award.description}
                 </p>
 
-                <div className="mt-5 flex items-center gap-3">
+                <div className="flex items-center gap-3 mt-5">
                   <button
                     onClick={(e) => {
                       e.stopPropagation();
                       handleOpen(award);
                     }}
-                    className="px-4 py-2 bg-primary hover:bg-primary-dark text-white text-sm rounded-md transition"
+                    className="px-4 py-2 text-sm text-white transition rounded-md bg-primary hover:bg-primary-dark"
                     aria-label={`View details of ${award.title}`}
                   >
                     View Details
                   </button>
-          {award.credentialUrl && (
+          {award.downloadUrl && (
                     <a
-                      href={award.credentialUrl}
+                      href={award.downloadUrl}
                       target="_blank"
                       rel="noopener noreferrer"
             onClick={(e) => e.stopPropagation()}
-            className="px-4 py-2 border border-ink/10 hover:border-ink/20 text-sm rounded-md"
+            className="px-4 py-2 text-sm border rounded-md border-ink/10 hover:border-ink/20"
                     >
-                      View Credential
+                      Download PDF
                     </a>
                   )}
                 </div>
@@ -111,28 +111,28 @@ export default function Certification() {
           <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" />
           <div
             ref={modalRef}
-            className="relative z-10 max-w-4xl w-full bg-surface text-ink rounded-2xl shadow-xl overflow-hidden"
+            className="relative z-10 w-full max-w-4xl overflow-hidden shadow-xl bg-surface text-ink rounded-2xl"
             role="dialog"
             aria-modal="true"
             aria-label={`${selected.title} details`}
           >
             <div className="md:flex">
-              <div className="md:w-1/2 h-64 md:h-auto bg-section">
+              <div className="h-64 md:w-1/2 md:h-auto bg-section">
                 {selected.image ? (
                   <img
                     src={selected.image}
                     alt={`${selected.title} certificate full`}
-                    className="w-full h-full object-cover"
+                    className="object-cover w-full h-full"
                   />
                 ) : (
-                  <div className="w-full h-full flex items-center justify-center text-ink/40">
+                  <div className="flex items-center justify-center w-full h-full text-ink/40">
                     <svg width="64" height="64" viewBox="0 0 24 24">
                       <path fill="currentColor" d="M17 3H7a2 2 0 0 0-2 2v12l7-3l7 3V5a2 2 0 0 0-2-2Z" />
                     </svg>
                   </div>
                 )}
               </div>
-              <div className="md:w-1/2 p-6">
+              <div className="p-6 md:w-1/2">
                 <div className="flex items-start gap-4">
                   <h4 className="text-2xl font-bold text-ink">{selected.title}</h4>
                   <button
@@ -144,30 +144,30 @@ export default function Certification() {
                   </button>
                 </div>
 
-                <div className="mt-2 text-primary font-medium">{selected.organization}</div>
-                <div className="text-sm text-ink/60 mt-1">{selected.date}</div>
+                <div className="mt-2 font-medium text-primary">{selected.organization}</div>
+                <div className="mt-1 text-sm text-ink/60">{selected.date}</div>
 
-                <p className="text-ink/80 mt-4 leading-relaxed">
+                <p className="mt-4 leading-relaxed text-ink/80">
                   {selected.longDescription || selected.description}
                 </p>
 
-                <div className="mt-6 flex gap-3">
-                  {selected.credentialUrl && (
+                <div className="flex gap-3 mt-6">
+                  {/* {selected.credentialUrl && (
                     <a
                       href={selected.credentialUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="bg-primary hover:bg-primary-dark text-white px-4 py-2 rounded-md transition"
+                      className="px-4 py-2 text-white transition rounded-md bg-primary hover:bg-primary-dark"
                     >
                       View Credential
                     </a>
-                  )}
+                  )} */}
           {selected.downloadUrl && (
                     <a
                       href={selected.downloadUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-            className="border border-ink/10 hover:border-ink/20 px-4 py-2 rounded-md"
+            className="px-4 py-2 border rounded-md border-ink/10 hover:border-ink/20"
                     >
                       Download PDF
                     </a>

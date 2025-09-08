@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import PictMe from "../assets/pict-me.png";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -53,9 +54,10 @@ export default function Navbar() {
         <div className="flex items-center justify-between">
           {/* brand & logo */}
           <a href="#home" className="flex items-center gap-3">
-            <span className="flex items-center justify-center w-12 h-12 text-lg font-bold text-white rounded-full bg-accent">
+            {/* <span className="flex items-center justify-center w-12 h-12 text-lg font-bold text-white rounded-full bg-accent">
               RF
-            </span>
+            </span> */}
+            <img src={PictMe} alt="profile" className="w-12 h-12 rounded-full" />
             <span className="text-xl font-semibold md:text-2xl text-ink">
               Rifki Firansah
             </span>

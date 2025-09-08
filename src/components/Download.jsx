@@ -2,7 +2,7 @@ import React from "react";
 
 export default function Download() {
   const handleDownload = () => {
-    const cvPath = "/assets/Rifki_Firansah_CV.pdf";
+    const cvPath = "../public/assets/cv/CVMRifkiFiransah.pdf";
     const link = document.createElement("a");
     link.href = cvPath;
     link.download = "Rifki_Firansah_CV.pdf";
@@ -26,7 +26,7 @@ export default function Download() {
           <div className="flex flex-col items-center justify-center gap-4 sm:flex-row">
             <button
               onClick={handleDownload}
-              className="inline-flex items-center gap-3 px-8 py-4 font-semibold transition-colors bg-white rounded-lg shadow-lg text-primary hover:text-primary-dark hover:bg-section"
+              className="inline-flex items-center gap-3 px-8 py-4 font-semibold transition-colors bg-white rounded-lg shadow-lg cursor-pointer text-primary hover:text-primary-dark hover:bg-section"
               aria-label="Download CV"
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">

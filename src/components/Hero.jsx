@@ -22,16 +22,16 @@ export default function Hero() {
       {/* Background overlay for better text readability */}
       <div className="absolute inset-0 bg-gradient-to-b from-surface/80 via-surface/60 to-surface/80"></div>
       {/* Social Media Bar (desktop only) */}
-      <div className="absolute z-10 flex-col hidden px-4 py-6 space-y-4 transform -translate-y-1/2 rounded-lg shadow-lg md:flex left-4 top-1/2 bg-surface/90 backdrop-blur-sm border border-ink/10">
+      <div className="absolute z-10 flex-col hidden px-4 py-6 space-y-4 transform -translate-y-1/2 border rounded-lg shadow-lg md:flex left-4 top-1/2 bg-surface/90 backdrop-blur-sm border-ink/10">
         <a
-          href="https://www.linkedin.com"
+          href="https://linkedin.com/in/muhammad-rifki-firansah-670109249"
           target="_blank"
           rel="noreferrer"
           aria-label="LinkedIn"
           className="flex items-center justify-center w-10 h-10 transition-colors rounded-md hover:bg-section"
         >
           <svg
-            className="w-6 h-6 text-primary hover:text-primary-dark transition-colors"
+            className="w-6 h-6 transition-colors text-primary hover:text-primary-dark"
             viewBox="0 0 24 24"
             fill="currentColor"
             xmlns="http://www.w3.org/2000/svg"
@@ -48,7 +48,7 @@ export default function Hero() {
           className="flex items-center justify-center w-10 h-10 transition-colors rounded-md hover:bg-section"
         >
           <svg
-            className="w-6 h-6 text-primary hover:text-primary-dark transition-colors"
+            className="w-6 h-6 transition-colors text-primary hover:text-primary-dark"
             viewBox="0 0 24 24"
             fill="currentColor"
             xmlns="http://www.w3.org/2000/svg"
@@ -58,31 +58,31 @@ export default function Hero() {
         </a>
 
         <a
-          href="https://www.youtube.com"
+          href="https://www.instagram.com/505mrifkif.nt/"
           target="_blank"
           rel="noreferrer"
-          aria-label="YouTube"
+          aria-label="Instagram"
           className="flex items-center justify-center w-10 h-10 transition-colors rounded-md hover:bg-section"
         >
           <svg
-            className="w-6 h-6 text-primary hover:text-primary-dark transition-colors"
+            className="w-6 h-6 transition-colors text-primary hover:text-primary-dark"
             viewBox="0 0 24 24"
             fill="currentColor"
             xmlns="http://www.w3.org/2000/svg"
           >
-            <path d="M23.5 6.2s-.2-1.66-.82-2.4c-.78-.9-1.66-.9-2.06-1C16.72 2.5 12 2.5 12 2.5h-.02s-4.7 0-8.6.3c-.4.05-1.28.1-2.06 1C.72 4.54.5 6.2.5 6.2S.28 8.1.28 10v.02c0 1.9.22 3.78.22 3.78s.22 1.66.84 2.4c.78.9 1.79.87 2.24.97 1.62.2 6.9.3 6.9.3s4.7 0 8.6-.3c.4-.05 1.28-.1 2.06-1 .62-.74.82-2.4.82-2.4s.22-1.88.22-3.78V10c0-1.9-.22-3.78-.22-3.78zM9.75 15.02V8.98l6.1 3.02-6.1 3.02z" />
+            <path d="M7.75 2h8.5A5.75 5.75 0 0122 7.75v8.5A5.75 5.75 0 0116.25 22h-8.5A5.75 5.75 0 012 16.25v-8.5A5.75 5.75 0 017.75 2zm0 1.5A4.25 4.25 0 003.5 7.75v8.5A4.25 4.25 0 007.75 20.5h8.5a4.25 4.25 0 004.25-4.25v-8.5A4.25 4.25 0 0016.25 3.5h-8.5zM12 7a5 5 0 110 10 5 5 0 010-10zm0 1.5a3.5 3.5 0 100 7 3.5 3.5 0 000-7zm4.75-.88a1.12 1.12 0 110 2.24 1.12 1.12 0 010-2.24z" />
           </svg>
         </a>
 
         <a
-          href="https://github.com"
+          href="https://github.com/rifkifiransah"
           target="_blank"
           rel="noreferrer"
           aria-label="GitHub"
           className="flex items-center justify-center w-10 h-10 transition-colors rounded-md hover:bg-section"
         >
           <svg
-            className="w-6 h-6 text-primary hover:text-primary-dark transition-colors"
+            className="w-6 h-6 transition-colors text-primary hover:text-primary-dark"
             viewBox="0 0 24 24"
             fill="currentColor"
             xmlns="http://www.w3.org/2000/svg"
@@ -94,13 +94,13 @@ export default function Hero() {
 
       {/* Main Content */}
       <div className="relative z-20 w-full max-w-5xl px-4 py-24 mx-auto text-center">
-        <div className="p-8 rounded-2xl bg-surface/90 backdrop-blur-sm border border-ink/10 shadow-xl">
+        <div className="p-8 border shadow-xl rounded-2xl bg-surface/90 backdrop-blur-sm border-ink/10">
           <h2 className="mb-6 text-3xl font-extrabold tracking-tight uppercase md:text-5xl lg:text-6xl text-ink">
-            Hey Rifki Firansah In here
+            Hello, I'm Rifki Firansah
           </h2>
           <p className="max-w-2xl mx-auto mb-8 text-base leading-relaxed text-ink/80 md:text-lg">
             I am a passionate web developer specializing in creating dynamic and
-            beautiful web pages. Welcome to my portfolio!
+            beautiful web pages. Welcome to my portfolio! 
           </p>
           <a
             href="#projects"
