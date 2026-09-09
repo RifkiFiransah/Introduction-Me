@@ -1,6 +1,21 @@
-import React from "react";
+import React, { useState } from "react";
 
 export default function Contact() {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    const to = "muhammadrifkifiransah@gmail.com";
+    const subject = name;
+    const body = `Name: ${name}\nEmail: ${email}\n\n${message}`;
+    window.open(
+      `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+      "_blank"
+    );
+  };
+
   return (
     <section id="contact" className="min-h-screen pt-5 pb-32 bg-section">
       <div className="max-w-4xl mx-auto text-center">
@@ -12,11 +27,7 @@ export default function Contact() {
       </div>
 
       <div className="max-w-2xl p-8 mx-auto rounded-lg shadow bg-surface">
-        <form
-          action="https://formspree.io/f/mnqyojwp"
-          method="POST"
-          className="space-y-6"
-        >
+        <form onSubmit={handleSubmit} className="space-y-6">
           <div className="mb-8">
             <label
               htmlFor="name"
@@ -29,7 +40,8 @@ export default function Contact() {
               id="name"
               placeholder="Enter Your Name"
               autoComplete="off"
-              name="name"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
               required
               className="w-full p-4 font-semibold border-2 rounded-lg bg-section border-ink/10 focus:outline-none focus:ring-2 focus:ring-primary"
             />
@@ -47,7 +59,8 @@ export default function Contact() {
               id="email"
               placeholder="Enter Your Email"
               autoComplete="off"
-              name="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
               required
               className="w-full p-4 font-semibold border-2 rounded-lg bg-section border-ink/10 focus:outline-none focus:ring-2 focus:ring-primary"
             />
@@ -64,8 +77,9 @@ export default function Contact() {
               id="message"
               placeholder="Enter Your Message"
               autoComplete="off"
-              name="message"
               rows={10}
+              value={message}
+              onChange={(e) => setMessage(e.target.value)}
               required
               className="w-full p-4 font-semibold border-2 rounded-lg bg-section border-ink/10 focus:outline-none focus:ring-2 focus:ring-primary"
             ></textarea>

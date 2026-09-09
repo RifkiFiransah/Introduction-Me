@@ -7,13 +7,16 @@ export default function About() {
     "Bootstrap",
     "Tailwind CSS",
     "JavaScript",
+    "TypeScript",
     "Express.js",
     "React.js",
+    "React Native",
     "PHP",
     "Laravel",
     "Codeigniter",
     "GIT & GitHub",
     "REST APIs",
+    "Docker",
     "Database MySQL",
   ];
 
@@ -49,11 +52,17 @@ export default function About() {
             <p className="mb-6 leading-relaxed text-ink/80 max-w-prose">
               I also share practical tips and tutorials about modern web
               development to help the developer community. Connect with me on{" "}
-              <a href="https://www.linkedin.com/in/muhammad-rifki-firansah-670109249" className="underline text-primary">
+              <a
+                href="https://www.linkedin.com/in/muhammad-rifki-firansah-670109249"
+                className="underline text-primary"
+              >
                 LinkedIn
               </a>{" "}
               or follow on{" "}
-              <a href="https://www.instagram.com/505mrifkif.nt/" className="underline text-primary">
+              <a
+                href="https://www.instagram.com/505mrifkif.nt/"
+                className="underline text-primary"
+              >
                 Instagram
               </a>
               .

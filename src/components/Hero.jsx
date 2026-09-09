@@ -8,11 +8,25 @@ export default function Hero() {
     >
       {/* Dynamic SVG Pattern Background */}
       <div className="absolute inset-0 overflow-hidden">
-        <svg className="w-full h-full" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+        <svg
+          className="w-full h-full"
+          preserveAspectRatio="xMidYMid slice"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 800 600"
+        >
           <defs>
-            <pattern id="heroPattern" width="60" height="60" patternUnits="userSpaceOnUse">
+            <pattern
+              id="heroPattern"
+              width="60"
+              height="60"
+              patternUnits="userSpaceOnUse"
+            >
               <rect width="60" height="60" fill="transparent"></rect>
-              <path d="M30 0 L60 0 L30 60 L0 60 Z" fill="currentColor" className="text-ink/5" />
+              <path
+                d="M30 0 L60 0 L30 60 L0 60 Z"
+                fill="currentColor"
+                className="text-ink/5"
+              />
             </pattern>
           </defs>
           <rect width="100%" height="100%" fill="url(#heroPattern)" />
@@ -100,7 +114,7 @@ export default function Hero() {
           </h2>
           <p className="max-w-2xl mx-auto mb-8 text-base leading-relaxed text-ink/80 md:text-lg">
             I am a passionate web developer specializing in creating dynamic and
-            beautiful web pages. Welcome to my portfolio! 
+            beautiful web pages. Welcome to my portfolio!
           </p>
           <a
             href="#projects"
@@ -114,7 +128,10 @@ export default function Hero() {
       {/* scroll indicator */}
       <div className="absolute z-10 transform -translate-x-1/2 bottom-6 left-1/2">
         <div className="flex items-start justify-center p-1 border-2 rounded-full w-7 h-11 border-ink/30">
-          <div className="w-2 h-2 rounded-full animate-bounce bg-ink/40"></div>
+          <div
+            className="w-2 h-2 rounded-full bg-ink/40"
+            style={{ animation: "scroll-bounce 2.5s ease-in-out infinite" }}
+          ></div>
         </div>
       </div>
     </section>

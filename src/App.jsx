@@ -7,6 +7,7 @@ import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import Certification from "./components/Certification";
 import Download from "./components/Download";
+// import FeaturedProjects from "./components/FeaturedProjects";
 
 export default function App() {
   return (
@@ -16,6 +17,7 @@ export default function App() {
       <About />
       <Download />
       <Projects />
+      {/* <FeaturedProjects /> */}
       <Certification />
       <Contact />
       <Footer />

@@ -1,20 +1,48 @@
 import React, { useState, useEffect } from "react";
-import PictMe from "../assets/pict-me.png";
+// import PictMe from "../assets/rifkifiransah.JPG";
+
+const menuItems = [
+  { href: "#home", label: "Home" },
+  { href: "#about", label: "About" },
+  { href: "#projects", label: "Projects" },
+  // { href: "#featured", label: "Proyek Unggulan" },
+  { href: "#certification", label: "Certification" },
+  { href: "#contact", label: "Contact" },
+];
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
-
-  const menuItems = [
-    { href: "#home", label: "Home" },
-    { href: "#about", label: "About" },
-    { href: "#projects", label: "Projects" },
-    { href: "#certification", label: "Certification" },
-    { href: "#contact", label: "Contact" },
-  ];
+  const [activeSection, setActiveSection] = useState("home");
 
   const handleMenuClick = () => {
     setIsOpen(false);
   };
+
+  useEffect(() => {
+    const sectionIds = menuItems.map((item) => item.href.slice(1));
+    let ticking = false;
+
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(() => {
+        const threshold = 120;
+        let current = "home";
+        for (const id of sectionIds) {
+          const el = document.getElementById(id);
+          if (!el) continue;
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= threshold) current = id;
+        }
+        setActiveSection(current);
+        ticking = false;
+      });
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const [theme, setTheme] = useState("light");
 
@@ -24,7 +52,7 @@ export default function Navbar() {
       const saved = localStorage.getItem("theme");
       const initialTheme = saved || "light";
       setTheme(initialTheme);
-      
+
       const root = document.documentElement;
       root.classList.remove("dark", "light");
       root.classList.add(initialTheme);
@@ -57,7 +85,11 @@ export default function Navbar() {
             {/* <span className="flex items-center justify-center w-12 h-12 text-lg font-bold text-white rounded-full bg-accent">
               RF
             </span> */}
-            <img src={PictMe} alt="profile" className="w-12 h-12 rounded-full" />
+            {/* <img
+              src={PictMe}
+              alt="profile"
+              className="w-12 h-12 rounded-full"
+            /> */}
             <span className="text-xl font-semibold md:text-2xl text-ink">
               Rifki Firansah
             </span>
@@ -69,9 +101,21 @@ export default function Navbar() {
               <a
                 key={item.href}
                 href={item.href}
-                className="text-sm font-medium tracking-wide uppercase transition-colors duration-200 text-ink/80 hover:text-primary"
+                onClick={handleMenuClick}
+                className={`text-sm font-medium tracking-wide uppercase transition-colors duration-200 relative ${
+                  activeSection === item.href.slice(1)
+                    ? "text-primary"
+                    : "text-ink/80 hover:text-primary"
+                }`}
               >
                 {item.label}
+                <span
+                  className={`absolute left-0 -bottom-2 w-full h-0.5 rounded-full transition-opacity duration-200 ${
+                    activeSection === item.href.slice(1)
+                      ? "opacity-100 bg-primary"
+                      : "opacity-0"
+                  }`}
+                ></span>
               </a>
             ))}
 
@@ -80,17 +124,35 @@ export default function Navbar() {
               onClick={toggleTheme}
               className="inline-flex items-center justify-center w-10 h-10 ml-2 transition border rounded-md border-ink/10 hover:bg-section text-ink"
               aria-label="Toggle dark mode"
-              title={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+              title={
+                theme === "dark"
+                  ? "Switch to light mode"
+                  : "Switch to dark mode"
+              }
             >
               {theme === "dark" ? (
                 // Sun icon
-                <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                  <path strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" d="M12 4v2m0 12v2m8-8h-2M6 12H4m12.95 5.657-1.414-1.414M6.464 7.05 5.05 5.636m12.9 0-1.414 1.414M6.464 16.95 5.05 18.364" />
+                <svg
+                  className="w-5 h-5"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                >
+                  <path
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M12 4v2m0 12v2m8-8h-2M6 12H4m12.95 5.657-1.414-1.414M6.464 7.05 5.05 5.636m12.9 0-1.414 1.414M6.464 16.95 5.05 18.364"
+                  />
                   <circle cx="12" cy="12" r="3.5" strokeWidth="2" />
                 </svg>
               ) : (
                 // Moon icon
-                <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                <svg
+                  className="w-5 h-5"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                >
                   <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" />
                 </svg>
               )}
@@ -139,18 +201,34 @@ export default function Navbar() {
                 className="flex items-center justify-between w-full px-2 py-3 transition rounded-md text-ink hover:bg-section"
                 aria-label="Toggle dark mode"
               >
-                <span className="text-sm font-medium tracking-wide uppercase">Theme</span>
+                <span className="text-sm font-medium tracking-wide uppercase">
+                  Theme
+                </span>
                 {theme === "dark" ? (
                   <span className="inline-flex items-center gap-2">
-                    <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                      <path strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" d="M12 4v2m0 12v2m8-8h-2M6 12H4m12.95 5.657-1.414-1.414M6.464 7.05 5.05 5.636m12.9 0-1.414 1.414M6.464 16.95 5.05 18.364" />
+                    <svg
+                      className="w-5 h-5"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                    >
+                      <path
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        d="M12 4v2m0 12v2m8-8h-2M6 12H4m12.95 5.657-1.414-1.414M6.464 7.05 5.05 5.636m12.9 0-1.414 1.414M6.464 16.95 5.05 18.364"
+                      />
                       <circle cx="12" cy="12" r="3.5" strokeWidth="2" />
                     </svg>
                     Light
                   </span>
                 ) : (
                   <span className="inline-flex items-center gap-2">
-                    <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                    <svg
+                      className="w-5 h-5"
+                      viewBox="0 0 24 24"
+                      fill="currentColor"
+                    >
                       <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" />
                     </svg>
                     Dark
@@ -162,7 +240,11 @@ export default function Navbar() {
                   key={item.href}
                   href={item.href}
                   onClick={handleMenuClick}
-                  className="block px-2 py-3 text-sm font-medium tracking-wide uppercase transition-colors duration-200 rounded-md text-ink/80 hover:text-primary hover:bg-section"
+                  className={`block px-2 py-3 text-sm font-medium tracking-wide uppercase transition-colors duration-200 rounded-md ${
+                    activeSection === item.href.slice(1)
+                      ? "text-primary bg-section font-semibold"
+                      : "text-ink/80 hover:text-primary hover:bg-section"
+                  }`}
                 >
                   {item.label}
                 </a>
