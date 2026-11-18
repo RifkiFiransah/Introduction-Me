@@ -1,25 +1,70 @@
-import React, { useState, useEffect } from "react";
-// import PictMe from "../assets/rifkifiransah.JPG";
+import React, { useEffect, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 
 const menuItems = [
-  { href: "#home", label: "Home" },
-  { href: "#about", label: "About" },
-  { href: "#projects", label: "Projects" },
-  // { href: "#featured", label: "Proyek Unggulan" },
-  { href: "#certification", label: "Certification" },
-  { href: "#contact", label: "Contact" },
+  { key: "home", to: "/#home", label: "Home" },
+  { key: "about", to: "/#about", label: "About" },
+  { key: "projects", to: "/projects", label: "Projects" },
+  { key: "certification", to: "/certifications", label: "Awards" },
+  { key: "contact", to: "/#contact", label: "Contact" },
 ];
 
+const homeSections = ["home", "about", "contact"];
+
+function ThemeIcon({ theme }) {
+  if (theme === "dark") {
+    return (
+      <svg
+        className="h-5 w-5"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        aria-hidden="true"
+      >
+        <circle cx="12" cy="12" r="3.5" strokeWidth="1.6" />
+        <path
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          d="M12 4v2m0 12v2m8-8h-2M6 12H4m12.95 5.657-1.414-1.414M6.464 7.05 5.05 5.636m12.9 0-1.414 1.414M6.464 16.95 5.05 18.364"
+        />
+      </svg>
+    );
+  }
+
+  return (
+    <svg
+      className="h-5 w-5"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      aria-hidden="true"
+    >
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"
+      />
+    </svg>
+  );
+}
+
 export default function Navbar() {
+  const { pathname } = useLocation();
   const [isOpen, setIsOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
-
-  const handleMenuClick = () => {
-    setIsOpen(false);
-  };
+  const [theme, setTheme] = useState(() =>
+    document.documentElement.classList.contains("dark") ? "dark" : "light",
+  );
 
   useEffect(() => {
-    const sectionIds = menuItems.map((item) => item.href.slice(1));
+    document.documentElement.classList.remove("dark", "light");
+    document.documentElement.classList.add(theme);
+    localStorage.setItem("theme", theme);
+  }, [theme]);
+
+  useEffect(() => {
+    if (pathname !== "/") return;
     let ticking = false;
 
     const onScroll = () => {
@@ -28,7 +73,7 @@ export default function Navbar() {
       window.requestAnimationFrame(() => {
         const threshold = 120;
         let current = "home";
-        for (const id of sectionIds) {
+        for (const id of homeSections) {
           const el = document.getElementById(id);
           if (!el) continue;
           const rect = el.getBoundingClientRect();
@@ -42,217 +87,139 @@ export default function Navbar() {
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  const [theme, setTheme] = useState("light");
+  }, [pathname]);
 
   useEffect(() => {
-    // Initialize theme on mount
-    if (typeof window !== "undefined") {
-      const saved = localStorage.getItem("theme");
-      const initialTheme = saved || "light";
-      setTheme(initialTheme);
-
-      const root = document.documentElement;
-      root.classList.remove("dark", "light");
-      root.classList.add(initialTheme);
-    }
-  }, []);
-
-  useEffect(() => {
-    // Update theme when state changes
-    if (typeof window !== "undefined") {
-      const root = document.documentElement;
-      root.classList.remove("dark", "light");
-      root.classList.add(theme);
-      localStorage.setItem("theme", theme);
-      console.log("Theme changed to:", theme); // Debug log
-    }
-  }, [theme]);
+    if (!isOpen) return;
+    const onKey = (event) => {
+      if (event.key === "Escape") setIsOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [isOpen]);
 
   const toggleTheme = () => {
-    const newTheme = theme === "dark" ? "light" : "dark";
-    setTheme(newTheme);
-    console.log("Toggling theme from", theme, "to", newTheme); // Debug log
+    setTheme((current) => (current === "dark" ? "light" : "dark"));
   };
 
-  return (
-    <nav className="fixed z-40 w-full shadow-md bg-surface/80 backdrop-blur">
-      <div className="max-w-7xl mx-auto px-4 py-4 md:py-4.5">
-        <div className="flex items-center justify-between">
-          {/* brand & logo */}
-          <a href="#home" className="flex items-center gap-3">
-            {/* <span className="flex items-center justify-center w-12 h-12 text-lg font-bold text-white rounded-full bg-accent">
-              RF
-            </span> */}
-            {/* <img
-              src={PictMe}
-              alt="profile"
-              className="w-12 h-12 rounded-full"
-            /> */}
-            <span className="text-xl font-semibold md:text-2xl text-ink">
-              Rifki Firansah
-            </span>
-          </a>
+  const closeMenu = () => setIsOpen(false);
 
-          {/* desktop navigation */}
-          <div className="items-center hidden space-x-8 md:flex">
-            {menuItems.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                onClick={handleMenuClick}
-                className={`text-sm font-medium tracking-wide uppercase transition-colors duration-200 relative ${
-                  activeSection === item.href.slice(1)
-                    ? "text-primary"
-                    : "text-ink/80 hover:text-primary"
+  const routeActive = pathname.startsWith("/projects")
+    ? "projects"
+    : pathname.startsWith("/certifications")
+      ? "certification"
+      : null;
+
+  const activeKey = routeActive ?? activeSection;
+
+  return (
+    <header className="fixed inset-x-0 top-0 z-40 border-b border-ink/15 bg-surface">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-4 md:h-20">
+        <Link
+          to="/"
+          className="flex min-h-11 items-center font-display text-lg leading-none text-ink md:text-xl"
+        >
+          Rifki Firansah
+        </Link>
+
+        <nav aria-label="Primary" className="hidden items-center gap-7 md:flex">
+          {menuItems.map((item) => {
+            const isActive = activeKey === item.key;
+            return (
+              <Link
+                key={item.key}
+                to={item.to}
+                aria-current={isActive ? "page" : undefined}
+                className={`flex min-h-11 items-center text-sm transition-colors hover:text-accent ${
+                  isActive
+                    ? "text-accent underline decoration-accent underline-offset-8"
+                    : "text-ink/75"
                 }`}
               >
                 {item.label}
-                <span
-                  className={`absolute left-0 -bottom-2 w-full h-0.5 rounded-full transition-opacity duration-200 ${
-                    activeSection === item.href.slice(1)
-                      ? "opacity-100 bg-primary"
-                      : "opacity-0"
-                  }`}
-                ></span>
-              </a>
-            ))}
+              </Link>
+            );
+          })}
 
-            {/* theme toggle */}
-            <button
-              onClick={toggleTheme}
-              className="inline-flex items-center justify-center w-10 h-10 ml-2 transition border rounded-md border-ink/10 hover:bg-section text-ink"
-              aria-label="Toggle dark mode"
-              title={
-                theme === "dark"
-                  ? "Switch to light mode"
-                  : "Switch to dark mode"
-              }
-            >
-              {theme === "dark" ? (
-                // Sun icon
-                <svg
-                  className="w-5 h-5"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                >
-                  <path
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M12 4v2m0 12v2m8-8h-2M6 12H4m12.95 5.657-1.414-1.414M6.464 7.05 5.05 5.636m12.9 0-1.414 1.414M6.464 16.95 5.05 18.364"
-                  />
-                  <circle cx="12" cy="12" r="3.5" strokeWidth="2" />
-                </svg>
-              ) : (
-                // Moon icon
-                <svg
-                  className="w-5 h-5"
-                  viewBox="0 0 24 24"
-                  fill="currentColor"
-                >
-                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" />
-                </svg>
-              )}
-            </button>
-          </div>
-
-          {/* hamburger button */}
           <button
-            className="flex items-center justify-center w-10 h-10 transition-colors md:hidden text-ink/80 hover:text-primary"
-            onClick={() => setIsOpen(!isOpen)}
+            type="button"
+            onClick={toggleTheme}
+            className="flex h-11 w-11 items-center justify-center border border-ink/20 text-ink transition-colors hover:border-accent hover:text-accent"
+            aria-label={
+              theme === "dark" ? "Switch to light theme" : "Switch to dark theme"
+            }
+          >
+            <ThemeIcon theme={theme} />
+          </button>
+        </nav>
+
+        <div className="flex items-center gap-2 md:hidden">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            className="flex h-11 w-11 items-center justify-center border border-ink/20 text-ink"
+            aria-label={
+              theme === "dark" ? "Switch to light theme" : "Switch to dark theme"
+            }
+          >
+            <ThemeIcon theme={theme} />
+          </button>
+          <button
+            type="button"
+            onClick={() => setIsOpen((open) => !open)}
             aria-expanded={isOpen}
-            aria-label="Toggle navigation menu"
+            aria-controls="mobile-menu"
+            aria-label={isOpen ? "Close menu" : "Open menu"}
+            className="flex h-11 w-11 items-center justify-center border border-ink/20 text-ink"
           >
             <svg
-              className="w-6 h-6"
+              className="h-6 w-6"
               fill="none"
               stroke="currentColor"
+              strokeWidth="1.6"
               viewBox="0 0 24 24"
-              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
             >
               {isOpen ? (
                 <path
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  strokeWidth="2"
-                  d="M6 18L18 6M6 6l12 12"
+                  d="M6 18 18 6M6 6l12 12"
                 />
               ) : (
                 <path
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  strokeWidth="2"
-                  d="M4 6h16M4 12h16M4 18h16"
+                  d="M4 7h16M4 12h16M4 17h16"
                 />
               )}
             </svg>
           </button>
         </div>
-
-        {/* mobile navigation */}
-        {isOpen && (
-          <div className="absolute left-0 right-0 border-t shadow-lg border-ink/10 md:hidden top-full bg-surface/95 backdrop-blur">
-            <div className="px-4 py-2">
-              <button
-                onClick={toggleTheme}
-                className="flex items-center justify-between w-full px-2 py-3 transition rounded-md text-ink hover:bg-section"
-                aria-label="Toggle dark mode"
-              >
-                <span className="text-sm font-medium tracking-wide uppercase">
-                  Theme
-                </span>
-                {theme === "dark" ? (
-                  <span className="inline-flex items-center gap-2">
-                    <svg
-                      className="w-5 h-5"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                    >
-                      <path
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        d="M12 4v2m0 12v2m8-8h-2M6 12H4m12.95 5.657-1.414-1.414M6.464 7.05 5.05 5.636m12.9 0-1.414 1.414M6.464 16.95 5.05 18.364"
-                      />
-                      <circle cx="12" cy="12" r="3.5" strokeWidth="2" />
-                    </svg>
-                    Light
-                  </span>
-                ) : (
-                  <span className="inline-flex items-center gap-2">
-                    <svg
-                      className="w-5 h-5"
-                      viewBox="0 0 24 24"
-                      fill="currentColor"
-                    >
-                      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" />
-                    </svg>
-                    Dark
-                  </span>
-                )}
-              </button>
-              {menuItems.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  onClick={handleMenuClick}
-                  className={`block px-2 py-3 text-sm font-medium tracking-wide uppercase transition-colors duration-200 rounded-md ${
-                    activeSection === item.href.slice(1)
-                      ? "text-primary bg-section font-semibold"
-                      : "text-ink/80 hover:text-primary hover:bg-section"
-                  }`}
-                >
-                  {item.label}
-                </a>
-              ))}
-            </div>
-          </div>
-        )}
       </div>
-    </nav>
+
+      {isOpen ? (
+        <div
+          id="mobile-menu"
+          className="border-t border-ink/15 bg-surface md:hidden"
+        >
+          <nav aria-label="Mobile" className="mx-auto max-w-6xl px-4 py-2">
+            {menuItems.map((item) => (
+              <Link
+                key={item.key}
+                to={item.to}
+                onClick={closeMenu}
+                aria-current={activeKey === item.key ? "page" : undefined}
+                className={`flex min-h-[44px] items-center border-b border-ink/10 py-3 text-base last:border-b-0 ${
+                  activeKey === item.key ? "text-accent" : "text-ink/80"
+                }`}
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+        </div>
+      ) : null}
+    </header>
   );
 }

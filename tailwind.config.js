@@ -2,23 +2,20 @@
 export default {
   content: [
     "./index.html",
-    "./src/**/*.{js,jsx,ts,tsx}", 
+    "./src/**/*.{js,jsx,ts,tsx}",
   ],
   theme: {
     extend: {
       colors: {
-        surface: "#FFFFFF",
-        ink: "#2C3E50",
-        primary: {
-          default: "#8A2BE2",
-          dark: "#6A1B9A"
-        },
-        accent: {
-          default: "#4B77BE",
-          cyan: "#00CED1",
-        },
-        section: "#F8F9FA"
-      }
+        surface: "#f6f1e7",
+        section: "#efe7d6",
+        ink: "#1b1915",
+        accent: "#a63d21",
+      },
+      fontFamily: {
+        display: ["Fraunces", "Georgia", "serif"],
+        sans: ["Karla", "ui-sans-serif", "system-ui", "sans-serif"],
+      },
     },
   },
   plugins: [],

@@ -16,8 +16,6 @@ export const awards = [
     longDescription:
       "An in-depth program focused on cloud computing using Google Cloud Platform (GCP). The curriculum covers a wide range of topics including cloud infrastructure, various GCP services, deployment strategies, and best practices for managing cloud resources effectively.",
     image: CloudComputing,
-    credentialUrl: "https://www.credly.com/badges/your-badge",
-    downloadUrl: "/assets/certs/meta-fe-cert.pdf"
   },
   {
     title: "Winner 1st Web Design Competition IT Fest UCIC 2024",
@@ -27,8 +25,6 @@ export const awards = [
     longDescription:
       "Recognized as the winner of the 1st Web Design Competition at IT Fest UCIC 2024. This competition showcased innovative web design solutions and creative approaches to user experience.",
     image: juara1himatif,
-    credentialUrl: "https://www.credly.com/badges/your-badge",
-    downloadUrl: "/assets/certs/meta-fe-cert.pdf"
   },
   {
     title: "Internship Program Web Developer",
@@ -38,8 +34,6 @@ export const awards = [
     longDescription:
       "Recognized for exceptional contributions during the Internship Program Web Developer at PT. Delapan Delapan Logistics. This program provided hands-on experience in logistics and supply chain management.",
     image: intern,
-    credentialUrl: "https://www.credly.com/badges/your-badge",
-    downloadUrl: "/assets/certs/meta-fe-cert.pdf"
   },
   {
     title: "Backend Developer Expert",
@@ -47,7 +41,6 @@ export const awards = [
     date: "Nov 2023",
     description: "Awarded for completing the Backend Developer Expert program, demonstrating proficiency in backend development technologies and best practices.",
     image: backend,
-    credentialUrl: "https://freecodecamp.org/certification/your-id"
   },
   {
     title: "Winner 3rd Web Design Competition Dies Natalis HMIF UNMA 2024",
@@ -57,8 +50,6 @@ export const awards = [
     longDescription:
       "Recognized as the winner of the 3rd Web Design Competition at Dies Natalis HMIF UNMA 2024. This competition showcased innovative web design solutions and creative approaches to user experience.",
     image: juara3hmif,
-    credentialUrl: "https://www.credly.com/badges/your-badge",
-    downloadUrl: "/assets/certs/meta-fe-cert.pdf"
   },
   {
     title: "IT Support Tim Pelaksana PPK Ormawa",
@@ -66,7 +57,6 @@ export const awards = [
     date: "Nov 2024",
     description: "Awarded for providing exceptional IT support during the PPK Ormawa event, ensuring smooth technical operations and user assistance.",
     image: ppkormawa,
-    credentialUrl: "https://freecodecamp.org/certification/your-id"
   },
   {
     title: "IT Specialist Database",
@@ -76,8 +66,6 @@ export const awards = [
     longDescription:
       "An in-depth program focused on database management and administration. The curriculum covers a wide range of topics including database design, SQL querying, performance tuning, and best practices for managing database systems effectively.",
     image: database,
-    credentialUrl: "https://www.credly.com/badges/your-badge",
-    downloadUrl: "/assets/certs/meta-fe-cert.pdf"
   },
   {
     title: "Seminar Bakti Desa PPK Ormawa",
@@ -85,7 +73,5 @@ export const awards = [
     date: "Nov 2024",
     description: "Awarded for active participation in the Seminar Bakti Desa PPK Ormawa, contributing to community development and engagement.",
     image: abdidaya,
-    credentialUrl: "https://freecodecamp.org/certification/your-id"
   },
-  
 ];

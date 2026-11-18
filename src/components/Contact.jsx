@@ -1,100 +1,121 @@
 import React, { useState } from "react";
+import SectionHead from "./SectionHead";
+import SocialLinks from "./SocialLinks";
+
+const email = "muhammadrifkifiransah@gmail.com";
 
 export default function Contact() {
   const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
+  const [from, setFrom] = useState("");
   const [message, setMessage] = useState("");
+  const [status, setStatus] = useState("");
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    const to = "muhammadrifkifiransah@gmail.com";
+  const handleSubmit = (event) => {
+    event.preventDefault();
     const subject = name;
-    const body = `Name: ${name}\nEmail: ${email}\n\n${message}`;
-    window.open(
-      `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
-      "_blank"
-    );
+    const body = `Name: ${name}\nEmail: ${from}\n\n${message}`;
+    window.location.href = `mailto:${email}?subject=${encodeURIComponent(
+      subject,
+    )}&body=${encodeURIComponent(body)}`;
+    setStatus("Your email app should open with the message ready to send.");
   };
 
   return (
-    <section id="contact" className="min-h-screen pt-5 pb-32 bg-section">
-      <div className="max-w-4xl mx-auto text-center">
-        <h2 className="pt-20 mb-4 text-3xl font-bold uppercase text-ink">Contact Me</h2>
-        <span className="block w-16 h-1 mx-auto mb-4 bg-ink"></span>
-        <p className="max-w-2xl mx-auto mt-5 mb-10 leading-relaxed text-ink/70">
-          Feel free to contact me by submitting the form below and I will get back to you as soon as possible.
-        </p>
-      </div>
+    <section id="contact" className="border-b border-ink/15">
+      <div className="mx-auto max-w-6xl px-4 py-20 md:py-28">
+        <SectionHead index="05" title="Contact">
+          One address, no forms hidden behind a chat widget.
+        </SectionHead>
 
-      <div className="max-w-2xl p-8 mx-auto rounded-lg shadow bg-surface">
-        <form onSubmit={handleSubmit} className="space-y-6">
-          <div className="mb-8">
-            <label
-              htmlFor="name"
-              className="block mb-3 text-sm font-semibold text-ink"
+        <div className="mt-10 grid gap-12 md:mt-14 md:grid-cols-12 md:gap-16">
+          <div className="md:col-span-5">
+            <p className="font-display text-2xl leading-snug md:text-3xl">
+              Have a project, a role, or a question? Send a note.
+            </p>
+            <a
+              href={`mailto:${email}`}
+              className="link mt-6 inline-block break-words text-base"
             >
-              Name
-            </label>
-            <input
-              type="text"
-              id="name"
-              placeholder="Enter Your Name"
-              autoComplete="off"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              required
-              className="w-full p-4 font-semibold border-2 rounded-lg bg-section border-ink/10 focus:outline-none focus:ring-2 focus:ring-primary"
-            />
+              {email}
+            </a>
+
+            <div className="mt-10 border-t border-ink/15 pt-5">
+              <p className="text-sm text-ink/70">Elsewhere</p>
+              <SocialLinks className="mt-3" />
+            </div>
           </div>
 
-          <div className="mb-8">
-            <label
-              htmlFor="email"
-              className="block mb-3 text-sm font-semibold text-ink"
-            >
-              Email
-            </label>
-            <input
-              type="email"
-              id="email"
-              placeholder="Enter Your Email"
-              autoComplete="off"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
-              className="w-full p-4 font-semibold border-2 rounded-lg bg-section border-ink/10 focus:outline-none focus:ring-2 focus:ring-primary"
-            />
-          </div>
+          <form
+            onSubmit={handleSubmit}
+            className="md:col-span-7"
+            aria-labelledby="contact-form-title"
+          >
+            <h3 id="contact-form-title" className="text-sm font-semibold text-ink/70">
+              Write a message
+            </h3>
 
-          <div className="mb-8">
-            <label
-              htmlFor="message"
-              className="block mb-3 text-sm font-semibold text-ink"
-            >
-              Message
-            </label>
-            <textarea
-              id="message"
-              placeholder="Enter Your Message"
-              autoComplete="off"
-              rows={10}
-              value={message}
-              onChange={(e) => setMessage(e.target.value)}
-              required
-              className="w-full p-4 font-semibold border-2 rounded-lg bg-section border-ink/10 focus:outline-none focus:ring-2 focus:ring-primary"
-            ></textarea>
-          </div>
+            <div className="mt-6 space-y-7">
+              <div>
+                <label htmlFor="name" className="block text-sm font-medium">
+                  Name
+                </label>
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  autoComplete="name"
+                  placeholder="Your name"
+                  value={name}
+                  onChange={(event) => setName(event.target.value)}
+                  required
+                  className="field mt-1"
+                />
+              </div>
 
-          <div className="text-right">
-            <button
-              type="submit"
-              className="px-10 py-3 font-semibold tracking-wide text-white uppercase transition rounded-md shadow-md bg-primary hover:bg-primary-dark"
-              aria-label="Submit Message"
-            >
-              Submit
-            </button>
-          </div>
-        </form>
+              <div>
+                <label htmlFor="email" className="block text-sm font-medium">
+                  Email
+                </label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  autoComplete="email"
+                  placeholder="you@example.com"
+                  value={from}
+                  onChange={(event) => setFrom(event.target.value)}
+                  required
+                  className="field mt-1"
+                />
+              </div>
+
+              <div>
+                <label htmlFor="message" className="block text-sm font-medium">
+                  Message
+                </label>
+                <textarea
+                  id="message"
+                  name="message"
+                  rows={6}
+                  placeholder="What are you building, and what do you need?"
+                  value={message}
+                  onChange={(event) => setMessage(event.target.value)}
+                  required
+                  className="field mt-1 resize-y"
+                />
+              </div>
+            </div>
+
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <button type="submit" className="btn-solid">
+                Send message
+              </button>
+              <p role="status" aria-live="polite" className="text-sm text-ink/70">
+                {status}
+              </p>
+            </div>
+          </form>
+        </div>
       </div>
     </section>
   );
