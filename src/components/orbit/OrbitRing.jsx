@@ -1,6 +1,6 @@
 import React from "react";
 
-export default function OrbitRing({ diameter, duration, reverse, tone }) {
+export default function OrbitRing({ diameter, tone }) {
   return (
     <svg
       aria-hidden="true"
@@ -9,8 +9,6 @@ export default function OrbitRing({ diameter, duration, reverse, tone }) {
       style={{
         width: `${diameter}%`,
         height: `${diameter}%`,
-        "--ring-duration": `${duration}s`,
-        "--ring-direction": reverse ? "reverse" : "normal",
       }}
     >
       <circle cx="50" cy="50" r="49.5" />

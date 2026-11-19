@@ -7,15 +7,9 @@ import TechnologyBadge from "./TechnologyBadge";
 import TechnologyDetail from "./TechnologyDetail";
 
 const rings = [
-  { diameter: 74, duration: 25, radius: 37, reverse: false, tone: "is-inner" },
-  {
-    diameter: 87,
-    duration: 35,
-    radius: 43.5,
-    reverse: true,
-    tone: "is-middle",
-  },
-  { diameter: 100, duration: 45, radius: 50, reverse: false, tone: "is-outer" },
+  { diameter: 74, radius: 37, tone: "is-inner" },
+  { diameter: 87, radius: 43.5, tone: "is-middle" },
+  { diameter: 100, radius: 50, tone: "is-outer" },
 ];
 
 const badgeDuration = 45;
@@ -73,8 +67,6 @@ export default function TechnologyOrbit() {
           <OrbitRing
             key={ring.tone}
             diameter={ring.diameter}
-            duration={ring.duration}
-            reverse={ring.reverse}
             tone={ring.tone}
           />
         ))}

@@ -1,18 +1,19 @@
-import React, { useEffect } from "react";
+import React, { lazy, Suspense, useEffect } from "react";
 import { Route, Routes, useLocation } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import CustomCursor from "./components/CustomCursor";
 import Home from "./pages/Home";
-import Projects from "./pages/Projects";
-import ProjectDetail from "./pages/ProjectDetail";
-import Certifications from "./pages/Certifications";
-import NotFound from "./pages/NotFound";
 import { experience } from "./data/experience";
 import { useLanguage } from "./i18n/context";
 import { localized } from "./i18n/localized";
 import useScrollReveal from "./hooks/useScrollReveal";
 import { siteBase } from "./site";
+
+const Projects = lazy(() => import("./pages/Projects"));
+const ProjectDetail = lazy(() => import("./pages/ProjectDetail"));
+const Certifications = lazy(() => import("./pages/Certifications"));
+const NotFound = lazy(() => import("./pages/NotFound"));
 
 const projectBySlug = new Map(experience.map((item) => [item.slug, item]));
 
@@ -126,13 +127,15 @@ export default function App() {
       </a>
       <Navbar />
       <main id="main">
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/projects" element={<Projects />} />
-          <Route path="/projects/:slug" element={<ProjectDetail />} />
-          <Route path="/certifications" element={<Certifications />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+        <Suspense fallback={null}>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/projects" element={<Projects />} />
+            <Route path="/projects/:slug" element={<ProjectDetail />} />
+            <Route path="/certifications" element={<Certifications />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </Suspense>
       </main>
       <Footer />
     </div>
