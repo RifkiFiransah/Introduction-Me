@@ -1,5 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { useLanguage } from "../i18n/context";
+import { localized } from "../i18n/localized";
 
 function initialsOf(title) {
   return title
@@ -10,16 +12,21 @@ function initialsOf(title) {
 }
 
 export default function ProjectCard({ experience, index, clamp = true }) {
+  const { lang, t } = useLanguage();
   const { title, slug, description, role, tech = [], github, image } =
     experience;
   const meta = [role, ...tech].filter(Boolean);
 
   return (
-    <article className="flex flex-col border border-ink/15 bg-surface transition-colors hover:border-ink/40">
+    <article
+      data-reveal
+      style={{ "--reveal-delay": `${Math.min(index, 5) * 60}ms` }}
+      className="group flex flex-col border border-ink/15 bg-surface transition-colors hover:border-accent/50 hover:bg-section"
+    >
       <Link
         to={`/projects/${slug}`}
-        aria-label={`View ${title}`}
-        className="block w-full border-b border-ink/15"
+        aria-label={t("projects.openDetails", { title })}
+        className="block w-full overflow-hidden border-b border-ink/15"
       >
         {image ? (
           <img
@@ -29,7 +36,7 @@ export default function ProjectCard({ experience, index, clamp = true }) {
             height="400"
             loading="lazy"
             decoding="async"
-            className="aspect-[16/10] w-full object-cover"
+            className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
           />
         ) : (
           <span className="flex aspect-[16/10] w-full items-center justify-center bg-section text-2xl font-semibold text-ink/70">
@@ -46,7 +53,7 @@ export default function ProjectCard({ experience, index, clamp = true }) {
           <h3 className="font-display text-xl leading-tight md:text-2xl">
             <Link
               to={`/projects/${slug}`}
-              className="transition-colors hover:text-accent"
+              className="transition-colors group-hover:text-accent"
             >
               {title}
             </Link>
@@ -58,7 +65,7 @@ export default function ProjectCard({ experience, index, clamp = true }) {
             clamp ? "line-clamp-3" : ""
           }`}
         >
-          {description}
+          {localized(description, lang)}
         </p>
 
         <p className="mt-4 text-xs leading-relaxed text-ink/60">
@@ -67,7 +74,7 @@ export default function ProjectCard({ experience, index, clamp = true }) {
 
         <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-ink/10 pt-4 text-sm">
           <Link to={`/projects/${slug}`} className="link">
-            View project
+            {t("common.viewProject")}
           </Link>
           {github ? (
             <a
@@ -76,7 +83,7 @@ export default function ProjectCard({ experience, index, clamp = true }) {
               rel="noopener noreferrer"
               className="link"
             >
-              Repository
+              {t("common.repository")}
             </a>
           ) : null}
         </div>

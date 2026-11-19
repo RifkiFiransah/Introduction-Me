@@ -1,5 +1,6 @@
 import React from "react";
 import { socials } from "../data/socials";
+import { useLanguage } from "../i18n/context";
 
 const icons = {
   linkedin: (
@@ -24,16 +25,18 @@ const icons = {
   ),
 };
 
-export default function SocialLinks({ className = "" }) {
+export default function SocialLinks({ className = "", style }) {
+  const { t } = useLanguage();
+
   return (
-    <ul className={`flex flex-wrap items-center gap-2 ${className}`}>
+    <ul className={`flex flex-wrap items-center gap-2 ${className}`} style={style}>
       {socials.map((social) => (
         <li key={social.label}>
           <a
             href={social.href}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`${social.label} (opens in a new tab)`}
+            aria-label={`${social.label} (${t("common.opensInNewTab")})`}
             title={social.label}
             className="flex h-11 w-11 items-center justify-center border border-ink/25 text-ink/80 transition-colors hover:border-accent hover:text-accent"
           >

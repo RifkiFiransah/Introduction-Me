@@ -1,10 +1,11 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import SectionHead from "./SectionHead";
+import { useLanguage } from "../i18n/context";
 
 const skillGroups = [
   {
-    label: "Programming & Framework",
+    labelKey: "about.skills.programming",
     items: [
       "JavaScript",
       "TypeScript",
@@ -22,62 +23,56 @@ const skillGroups = [
     ],
   },
   {
-    label: "Databases",
+    labelKey: "about.skills.databases",
     items: ["MySQL", "PostgreSQL", "MongoDB", "Firebase"],
   },
   {
-    label: "API & Testing",
+    labelKey: "about.skills.apis",
     items: ["RESTful API", "Postman", "Swagger", "Unit Testing"],
   },
   {
-    label: "Cloud & DevOps",
+    labelKey: "about.skills.cloud",
     items: ["Google Cloud Platform (GCP)", "Docker", "Git", "GitHub"],
   },
 ];
 
 export default function About() {
+  const { t } = useLanguage();
+
   return (
     <section id="about" className="border-b border-ink/15">
       <div className="max-w-6xl px-4 py-20 mx-auto md:py-28">
-        <SectionHead index="01" title="About">
-          A short version of the longer story.
+        <SectionHead index="01" title={t("nav.about")}>
+          {t("about.blurb")}
         </SectionHead>
 
-        <div className="grid gap-12 mt-10 md:mt-14 md:grid-cols-12 md:gap-16">
+        <div
+          data-reveal
+          className="grid gap-12 mt-10 md:mt-14 md:grid-cols-12 md:gap-16"
+        >
           <div className="space-y-5 text-lg leading-relaxed text-ink/80 md:col-span-7">
+            <p>{t("about.p1")}</p>
+            <p>{t("about.p2")}</p>
             <p>
-              I work mostly in Laravel and React, and I reach for plain HTML,
-              CSS, and JavaScript when that is the right tool. The projects I
-              have shipped serve village offices, tourism, farm operations, and
-              small shops, so the interface has to stay readable for people who
-              do not work in tech every day.
-            </p>
-            <p>
-              I care about the part after the first demo: tightening layouts,
-              fixing keyboard and contrast problems, trimming page weight, and
-              leaving code the next person can read. If a project needs one
-              developer to stay with it through launch, that is the work I take.
-            </p>
-            <p>
-              You can read the project notes below, or{" "}
+              {t("about.p3a")}{" "}
               <Link to="/#contact" className="font-semibold link text-ink">
-                send me a message
+                {t("common.sendMessageLink")}
               </Link>
-              .
+              {t("about.p3b")}
             </p>
           </div>
 
           <div className="md:col-span-5">
             <h3 className="text-sm font-semibold tracking-wide text-ink/70">
-              Toolkit
+              {t("about.toolkit")}
             </h3>
             <dl className="mt-4 border-t border-ink/15">
               {skillGroups.map((group) => (
                 <div
-                  key={group.label}
+                  key={group.labelKey}
                   className="grid grid-cols-[8.5rem_1fr] gap-4 border-b border-ink/15 py-3 text-sm"
                 >
-                  <dt className="text-ink/70">{group.label}</dt>
+                  <dt className="text-ink/70">{t(group.labelKey)}</dt>
                   <dd className="leading-relaxed text-ink/80">
                     {group.items.join(", ")}
                   </dd>

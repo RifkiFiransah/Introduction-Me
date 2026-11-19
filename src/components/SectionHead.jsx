@@ -2,7 +2,10 @@ import React from "react";
 
 export default function SectionHead({ index, title, children }) {
   return (
-    <div className="flex flex-col gap-4 border-t border-ink/15 pt-5 md:flex-row md:items-baseline md:justify-between md:gap-12">
+    <div
+      data-reveal
+      className="flex flex-col gap-4 border-t border-ink/15 pt-5 md:flex-row md:items-baseline md:justify-between md:gap-12"
+    >
       <div className="flex items-baseline gap-4">
         <span className="text-sm tabular-nums text-accent">{index}</span>
         <h2 className="font-display text-3xl leading-tight md:text-4xl">

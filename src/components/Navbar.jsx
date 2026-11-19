@@ -1,12 +1,13 @@
 import React, { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
+import { useLanguage } from "../i18n/context";
 
 const menuItems = [
-  { key: "home", to: "/#home", label: "Home" },
-  { key: "about", to: "/#about", label: "About" },
-  { key: "projects", to: "/projects", label: "Projects" },
-  { key: "certification", to: "/certifications", label: "Awards" },
-  { key: "contact", to: "/#contact", label: "Contact" },
+  { key: "home", to: "/#home", labelKey: "nav.home" },
+  { key: "about", to: "/#about", labelKey: "nav.about" },
+  { key: "projects", to: "/projects", labelKey: "nav.projects" },
+  { key: "certification", to: "/certifications", labelKey: "nav.awards" },
+  { key: "contact", to: "/#contact", labelKey: "nav.contact" },
 ];
 
 const homeSections = ["home", "about", "contact"];
@@ -51,6 +52,7 @@ function ThemeIcon({ theme }) {
 
 export default function Navbar() {
   const { pathname } = useLocation();
+  const { t, toggleLanguage } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
   const [theme, setTheme] = useState(() =>
@@ -111,6 +113,7 @@ export default function Navbar() {
       : null;
 
   const activeKey = routeActive ?? activeSection;
+  const languageLabel = `${t("common.languageCode")}. ${t("common.switchLanguage")}`;
 
   return (
     <header className="fixed inset-x-0 top-0 z-40 border-b border-ink/15 bg-surface">
@@ -122,7 +125,10 @@ export default function Navbar() {
           Rifki Firansah
         </Link>
 
-        <nav aria-label="Primary" className="hidden items-center gap-7 md:flex">
+        <nav
+          aria-label={t("nav.primary")}
+          className="hidden items-center gap-7 md:flex"
+        >
           {menuItems.map((item) => {
             const isActive = activeKey === item.key;
             return (
@@ -136,17 +142,29 @@ export default function Navbar() {
                     : "text-ink/75"
                 }`}
               >
-                {item.label}
+                {t(item.labelKey)}
               </Link>
             );
           })}
 
           <button
             type="button"
+            onClick={toggleLanguage}
+            aria-label={languageLabel}
+            title={t("common.switchLanguage")}
+            className="flex h-11 w-11 items-center justify-center border border-ink/20 text-sm font-semibold text-ink transition-colors hover:border-accent hover:text-accent"
+          >
+            {t("common.languageCode")}
+          </button>
+
+          <button
+            type="button"
             onClick={toggleTheme}
             className="flex h-11 w-11 items-center justify-center border border-ink/20 text-ink transition-colors hover:border-accent hover:text-accent"
             aria-label={
-              theme === "dark" ? "Switch to light theme" : "Switch to dark theme"
+              theme === "dark"
+                ? t("nav.switchToLight")
+                : t("nav.switchToDark")
             }
           >
             <ThemeIcon theme={theme} />
@@ -156,10 +174,21 @@ export default function Navbar() {
         <div className="flex items-center gap-2 md:hidden">
           <button
             type="button"
+            onClick={toggleLanguage}
+            aria-label={languageLabel}
+            title={t("common.switchLanguage")}
+            className="flex h-11 w-11 items-center justify-center border border-ink/20 text-sm font-semibold text-ink"
+          >
+            {t("common.languageCode")}
+          </button>
+          <button
+            type="button"
             onClick={toggleTheme}
             className="flex h-11 w-11 items-center justify-center border border-ink/20 text-ink"
             aria-label={
-              theme === "dark" ? "Switch to light theme" : "Switch to dark theme"
+              theme === "dark"
+                ? t("nav.switchToLight")
+                : t("nav.switchToDark")
             }
           >
             <ThemeIcon theme={theme} />
@@ -169,7 +198,7 @@ export default function Navbar() {
             onClick={() => setIsOpen((open) => !open)}
             aria-expanded={isOpen}
             aria-controls="mobile-menu"
-            aria-label={isOpen ? "Close menu" : "Open menu"}
+            aria-label={isOpen ? t("nav.closeMenu") : t("nav.openMenu")}
             className="flex h-11 w-11 items-center justify-center border border-ink/20 text-ink"
           >
             <svg
@@ -203,7 +232,10 @@ export default function Navbar() {
           id="mobile-menu"
           className="border-t border-ink/15 bg-surface md:hidden"
         >
-          <nav aria-label="Mobile" className="mx-auto max-w-6xl px-4 py-2">
+          <nav
+            aria-label={t("nav.mobile")}
+            className="mx-auto max-w-6xl px-4 py-2"
+          >
             {menuItems.map((item) => (
               <Link
                 key={item.key}
@@ -214,7 +246,7 @@ export default function Navbar() {
                   activeKey === item.key ? "text-accent" : "text-ink/80"
                 }`}
               >
-                {item.label}
+                {t(item.labelKey)}
               </Link>
             ))}
           </nav>

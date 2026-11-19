@@ -1,10 +1,13 @@
 import React, { useEffect, useRef, useState } from "react";
+import { useLanguage } from "../i18n/context";
+import { localized } from "../i18n/localized";
 
 export default function AwardList({
   items,
   clamp = true,
   columns = "sm:grid-cols-2 lg:grid-cols-4",
 }) {
+  const { lang, t } = useLanguage();
   const [open, setOpen] = useState(false);
   const [selected, setSelected] = useState(null);
   const closeRef = useRef(null);
@@ -39,16 +42,18 @@ export default function AwardList({
   return (
     <>
       <ul className={`mt-12 grid gap-6 md:mt-16 ${columns}`}>
-        {items.map((award) => (
+        {items.map((award, index) => (
           <li
             key={award.title}
-            className="flex flex-col border border-ink/15 bg-surface transition-colors hover:border-ink/40"
+            data-reveal
+            style={{ "--reveal-delay": `${Math.min(index, 5) * 60}ms` }}
+            className="group flex flex-col border border-ink/15 bg-surface transition-colors hover:border-accent/50"
           >
             <button
               type="button"
               onClick={() => handleOpen(award)}
-              aria-label={`Open details for ${award.title}`}
-              className="block w-full border-b border-ink/15"
+              aria-label={t("awards.openDetails", { title: award.title })}
+              className="block w-full overflow-hidden border-b border-ink/15"
             >
               {award.image ? (
                 <img
@@ -58,11 +63,11 @@ export default function AwardList({
                   height="240"
                   loading="lazy"
                   decoding="async"
-                  className="aspect-[4/3] w-full bg-surface object-cover"
+                   className="aspect-[4/3] w-full bg-surface object-cover transition-transform duration-500 group-hover:scale-[1.02]"
                 />
               ) : (
                 <span className="flex aspect-[4/3] w-full items-center justify-center bg-section text-sm text-ink/70">
-                  No image
+                  {t("awards.noImage")}
                 </span>
               )}
             </button>
@@ -73,7 +78,7 @@ export default function AwardList({
                 <button
                   type="button"
                   onClick={() => handleOpen(award)}
-                  className="text-left transition-colors hover:text-accent"
+                  className="text-left transition-colors group-hover:text-accent"
                 >
                   {award.title}
                 </button>
@@ -84,14 +89,14 @@ export default function AwardList({
                   clamp ? "line-clamp-3" : ""
                 }`}
               >
-                {award.description}
+                {localized(award.description, lang)}
               </p>
               <button
                 type="button"
                 onClick={() => handleOpen(award)}
                 className="link mt-auto self-start pt-4 text-sm"
               >
-                Details
+                {t("common.details")}
               </button>
             </div>
           </li>
@@ -126,7 +131,7 @@ export default function AwardList({
                   type="button"
                   ref={closeRef}
                   onClick={() => setOpen(false)}
-                  aria-label="Close award details"
+                  aria-label={t("awards.closeDetails")}
                   className="flex h-11 w-11 shrink-0 items-center justify-center border border-ink/20 transition-colors hover:border-accent hover:text-accent"
                 >
                   <svg
@@ -149,7 +154,7 @@ export default function AwardList({
               {selected.image ? (
                 <img
                   src={selected.image}
-                  alt={`${selected.title} certificate`}
+                  alt={t("awards.certificateAlt", { title: selected.title })}
                   width="720"
                   height="540"
                   className="max-h-[45vh] w-full border-b border-ink/15 bg-section object-contain"
@@ -159,14 +164,17 @@ export default function AwardList({
               <div className="p-5 md:p-6">
                 <p className="text-sm text-ink/70">{selected.date}</p>
                 <p className="mt-4 leading-relaxed text-ink/80">
-                  {selected.longDescription || selected.description}
+                  {localized(
+                    selected.longDescription || selected.description,
+                    lang,
+                  )}
                 </p>
                 <button
                   type="button"
                   onClick={() => setOpen(false)}
                   className="btn-ghost mt-7"
                 >
-                  Close
+                  {t("common.close")}
                 </button>
               </div>
             </div>
