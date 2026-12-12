@@ -3,11 +3,15 @@
     {
       "title": "Ragam Kuningan",
       "slug": "ragam-kuningan",
+      "role": "FrontEnd Developer",
       "description": {
         "id": "Platform digital promosi wisata dan budaya Kabupaten Kuningan yang dirancang untuk meningkatkan visibilitas destinasi lokal, acara budaya, dan produk khas daerah. Dikembangkan dengan arsitektur yang sederhana namun performa dan SEO-friendly, sehingga informasi dapat diakses cepat oleh masyarakat maupun wisatawan dan mendukung pertumbuhan ekonomi lokal melalui pemasaran digital.",
         "en": "A digital platform for promoting tourism and culture in Kuningan Regency, built to raise the visibility of local destinations, cultural events, and regional products. A straightforward architecture keeps the site fast and search-friendly, so residents and visitors can find information quickly while local businesses reach a wider audience."
       },
-      "tech": ["Bootstrap", "JavaScript"],
+      "tech": [
+        "Bootstrap",
+        "JavaScript"
+      ],
       "image": "/uploads/projects/ragamku.webp",
       "gallery": [
         {
@@ -24,11 +28,15 @@
     {
       "title": "Galeri Kreatif UMKM",
       "slug": "galeri-kreatif-umkm",
+      "role": "FrontEnd Developer",
       "description": {
         "id": "Platform digital untuk memberdayakan pelaku Usaha Mikro, Kecil, dan Menengah (UMKM) di Kabupaten Kuningan melalui pemasaran produk secara online. Website menampilkan katalog produk, profil UMKM, dan informasi pendukung yang dikemas dengan tampilan menarik dan mudah digunakan, bertujuan memperluas jangkauan pasar dan meningkatkan daya saing produk lokal di era ekonomi digital.",
         "en": "A digital platform that helps micro, small, and medium enterprises (MSMEs) in Kuningan Regency market their products online. The site presents a product catalogue, business profiles, and supporting information in a clear, approachable layout, widening market reach and helping local products compete in the digital economy."
       },
-      "tech": ["Bootstrap", "JavaScript"],
+      "tech": [
+        "Bootstrap",
+        "JavaScript"
+      ],
       "image": "/uploads/projects/galeri.webp",
       "gallery": [
         {
@@ -50,7 +58,12 @@
         "id": "Sistem monitoring dan kontrol irigasi pintar berbasis web yang terintegrasi real-time dengan 12 node sensor IoT di lapangan. Sistem mengumpulkan data kondisi lingkungan secara berkala melalui RESTful API dan menjadwalkan penyiraman secara otomatis berdasarkan kebutuhan tanaman, sehingga mengoptimalkan penggunaan air, mengurangi biaya operasional, dan meningkatkan efisiensi pengelolaan lahan pertanian secara signifikan.",
         "en": "A web-based smart irrigation monitoring and control system connected in real time to 12 IoT sensor nodes in the field. It collects environmental readings through a RESTful API and schedules watering automatically based on crop needs, cutting water use and operating costs while improving how the land is managed."
       },
-      "tech": ["Laravel", "MySQL", "RESTful API", "Task Scheduler"],
+      "tech": [
+        "Laravel",
+        "MySQL",
+        "RESTful API",
+        "Task Scheduler"
+      ],
       "image": "/uploads/projects/agrinex.webp",
       "gallery": [
         {
@@ -61,8 +74,8 @@
           }
         }
       ],
-      "github": "https://github.com/RifkiFiransah/agrinex-smartdrip",
-      "demo": ""
+      "demo": "",
+      "github": "https://github.com/RifkiFiransah/agrinex-smartdrip"
     },
     {
       "title": "Sistem Distribusi MBG",
@@ -97,7 +110,8 @@
           }
         }
       ],
-      "demo": ""
+      "demo": "",
+      "github": ""
     },
     {
       "title": "Simple Point of Sales (POS)",
@@ -107,7 +121,12 @@
         "id": "Aplikasi kasir modern untuk tata kelola transaksi penjualan yang dibangun di atas Laravel 12 dengan panel admin Filament v4. Menyediakan pengelolaan produk, transaksi, riwayat penjualan, dan laporan secara real-time dalam satu antarmuka yang bersih dan responsif, membantu pemilik usaha memantau performa bisnis, mempercepat proses transaksi, serta meminimalkan kesalahan pencatatan manual.",
         "en": "A modern point-of-sale application for managing sales, built on Laravel 12 with a Filament v4 admin panel. It handles products, transactions, sales history, and reports in one clean, responsive interface, helping owners track performance, speed up checkout, and reduce manual bookkeeping errors."
       },
-      "tech": ["PHP Laravel", "Filament v4", "MySQL", "Tailwind CSS"],
+      "tech": [
+        "PHP Laravel",
+        "Filament v4",
+        "MySQL",
+        "Tailwind CSS"
+      ],
       "image": "/uploads/projects/simplepos.webp",
       "gallery": [
         {
@@ -118,8 +137,8 @@
           }
         }
       ],
-      "github": "https://github.com/RifkiFiransah/Simpel-POS",
-      "demo": ""
+      "demo": "",
+      "github": "https://github.com/RifkiFiransah/Simpel-POS"
     },
     {
       "title": "Portal Desa Parakan",
@@ -129,7 +148,11 @@
         "id": "Portal resmi Desa Parakan, Kecamatan Maleber, Kabupaten Kuningan untuk mendorong digitalisasi layanan publik tingkat desa. Menghadirkan publikasi berita kegiatan desa, sistem pengaduan masyarakat secara online, serta informasi layanan yang mudah diakses. Portal ini meningkatkan transparansi birokrasi, mempercepat penyampaian informasi kepada warga, dan memperkuat partisipasi masyarakat dalam pembangunan desa.",
         "en": "The official portal for Parakan Village, Maleber District, Kuningan Regency, built to digitise public services at village level. It publishes village news, runs an online complaint channel, and makes service information easy to reach, improving transparency and resident participation."
       },
-      "tech": ["PHP Laravel", "MySQL", "Bootstrap"],
+      "tech": [
+        "PHP Laravel",
+        "MySQL",
+        "Bootstrap"
+      ],
       "image": "/uploads/projects/beparakan.webp",
       "gallery": [
         {
@@ -147,8 +170,8 @@
           }
         }
       ],
-      "github": "https://github.com/RifkiFiransah/Portal-Parakan",
-      "demo": ""
+      "demo": "",
+      "github": "https://github.com/RifkiFiransah/Portal-Parakan"
     }
   ]
 }
