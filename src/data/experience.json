@@ -1,6 +1,40 @@
 {
   "projects": [
     {
+      "title": "Sistem Informasi Manajemen Bantuan Pangan (SIMBA)",
+      "slug": "sistem-informasi-manajemen-bantuan-pangan",
+      "role": "Full-Stack Web Developer",
+      "description": {
+        "id": "Sistem informasi manajemen bantuan pangan berbasis web untuk mengelola distribusi logistik end-to-end di PT Delapan Delapan Logistics, mencakup master data kantor, gudang, armada, dan driver, penerbitan Work Order (WO) serta dokumen SPM, pencatatan realisasi, rekap, target penyaluran, absensi, hingga laporan harian. Dibangun dengan React.js di sisi klien dan RESTful API Node.js (Express.js) dengan autentikasi JWT serta basis data MySQL melalui Sequelize, sistem menerapkan lima tingkat peran pengguna dan pemindaian QR agar setiap transaksi tervalidasi. Dasbor real-time dan ekspor Excel/PDF membantu tim operasional memantau kinerja penyaluran, mempercepat pelaporan, dan menekan kesalahan pencatatan manual.",
+        "en": "A web-based food aid management information system that runs logistics distribution end to end at PT Delapan Delapan Logistics, from offices, warehouses, fleets, and drivers to work orders, SPM documents, distribution realisation, targets, attendance, and daily reports. A React.js client talks to a Node.js (Express.js) REST API with JWT authentication and a MySQL database via Sequelize, with five role-based access levels and QR scanning to keep every transaction verified. Real-time dashboards plus Excel and PDF exports help operations teams track performance, speed up reporting, and cut manual entry errors."
+      },
+      "tech": [
+        "React.js",
+        "Node.js (Express.js)",
+        "MySQL",
+        "RESTful API"
+      ],
+      "image": "/uploads/pasted-image-1797055776892.webp",
+      "gallery": [
+        {
+          "src": "/uploads/pasted-image-1797055835299.webp",
+          "caption": {
+            "id": "Dasbor pemantauan realisasi dan kinerja penyaluran",
+            "en": "Distribution realisation and performance dashboard"
+          }
+        },
+        {
+          "src": "/uploads/pasted-image-1797055926642.webp",
+          "caption": {
+            "id": "Halaman working order dan pencatatan Surat Perintah Muat (SPM)",
+            "en": "Work order and SPM document page"
+          }
+        }
+      ],
+      "demo": "https://simba.delapandelapanlogistics.com",
+      "github": "https://github.com/RifkiFiransah/simba-web"
+    },
+    {
       "title": "Ragam Kuningan",
       "slug": "ragam-kuningan",
       "role": "FrontEnd Developer",
@@ -49,6 +83,147 @@
       ],
       "demo": "",
       "github": "https://github.com/RifkiFiransah/Galeri-Kreatif"
+    },
+    {
+      "title": "KASMA (Kas dan Manajemen Keuangan)",
+      "slug": "kasma-kas-dan-manajemen-keuangan",
+      "role": "Fullstack Developer",
+      "description": {
+        "id": "Aplikasi operasional berbasis web untuk Kas Jalan dan Tim Operasional guna menghitung estimasi keuangan per armada sekaligus mencatat pengeluaran harian, dibangun dengan React.js di sisi frontend serta Node.js/Express.js dan MySQL di backend melalui RESTful API, sehingga pencatatan kas jalan dan upload checker armada—solar, kebersihan, dan pengecekan sparepart mesin—langsung terkonversi menjadi laporan keuangan yang konsisten",
+        "en": "An operational web application for field cashiers and the operations team to estimate per-fleet expenses while logging daily spending. Built with React.js on the frontend and Node.js/Express.js with MySQL on the backend over a RESTful API, it turns field cash records and routine vehicle check-ins—fuel, cleanliness, and engine spare-part inspections—into consistent financial reports"
+      },
+      "tech": [
+        "React. js",
+        "Node. js (Express js)",
+        "MySQL",
+        "Resful API"
+      ],
+      "image": "/uploads/pasted-image-1797056750363.webp",
+      "gallery": [
+        {
+          "src": "/uploads/pasted-image-1797056799643.webp",
+          "caption": {
+            "id": "Halaman PO dan kas jalan setiap sopir yang tersedia",
+            "en": "PO and travel allowance pages for each available driver"
+          }
+        },
+        {
+          "src": "/uploads/pasted-image-1797056972057.webp",
+          "caption": {
+            "id": "Detail kas jalan dan po setiap supir",
+            "en": "Breakdown of cash on hand and purchase orders for each driver"
+          }
+        },
+        {
+          "src": "/uploads/pasted-image-1797057073983.webp",
+          "caption": {
+            "id": "Halaman pengecekan armada oleh Tim Opersional",
+            "en": "Fleet Check Page by the Operations Team"
+          }
+        },
+        {
+          "src": "/uploads/pasted-image-1797057154452.webp",
+          "caption": {
+            "id": "Detail halaman pengecekan armada",
+            "en": "Fleet Check Detail Page"
+          }
+        }
+      ],
+      "demo": "https://kasma.delapandelapanlogistics.com/",
+      "github": "https://github.com/RifkiFiransah/kasmav2-web"
+    },
+    {
+      "title": "Portal Desa Parakan",
+      "slug": "portal-desa-parakan",
+      "role": "Web Developer",
+      "description": {
+        "id": "Portal resmi Desa Parakan, Kecamatan Maleber, Kabupaten Kuningan untuk mendorong digitalisasi layanan publik tingkat desa. Menghadirkan publikasi berita kegiatan desa, sistem pengaduan masyarakat secara online, serta informasi layanan yang mudah diakses. Portal ini meningkatkan transparansi birokrasi, mempercepat penyampaian informasi kepada warga, dan memperkuat partisipasi masyarakat dalam pembangunan desa.",
+        "en": "The official portal for Parakan Village, Maleber District, Kuningan Regency, built to digitise public services at village level. It publishes village news, runs an online complaint channel, and makes service information easy to reach, improving transparency and resident participation."
+      },
+      "tech": [
+        "PHP Laravel",
+        "MySQL",
+        "Bootstrap"
+      ],
+      "image": "/uploads/projects/beparakan.webp",
+      "gallery": [
+        {
+          "src": "/uploads/projects/feparakan.webp",
+          "caption": {
+            "id": "Halaman publik desa",
+            "en": "Village public page"
+          }
+        },
+        {
+          "src": "/uploads/projects/beparakan.webp",
+          "caption": {
+            "id": "Dashboard admin berita dan pengaduan",
+            "en": "Admin dashboard for news and complaints"
+          }
+        }
+      ],
+      "demo": "",
+      "github": "https://github.com/RifkiFiransah/Portal-Parakan"
+    },
+    {
+      "title": "Company Profile PT. Delapan Delapan Logistics",
+      "slug": "company-profile-pt-delapan-delapan-logistics",
+      "role": "Frontend Developer",
+      "description": {
+        "id": "Situs web profil perusahaan untuk PT Delapan Delapan Logistics, penyedia logistik rantai dingin terintegrasi, yang memaparkan lima lini layanan—project logistics, transportasi darat, 3PL, cold logistics hingga -20°C, dan warehouse logistics—beserta armada, mitra, serta rekam jejak pengiriman. Dibangun dengan Next.js App Router, React 19, dan Tailwind CSS v4, dilengkapi animasi scroll reveal, penghitung statistik, galeri armada, serta structured data JSON-LD dan sitemap untuk keterbacaan mesin pencari. Struktur komponen modular dan data terpusat memudahkan pembaruan konten, sehingga calon klien dapat menilai kapabilitas perusahaan, armada,  cabang, dan kapasitas gudang.",
+        "en": "Corporate website for PT Delapan Delapan Logistics, an integrated cold-chain provider, presenting its five service lines—project logistics, land transport, 3PL, cold logistics down to -20°C, and warehousing—alongside its fleet, partners, and delivery track record. Built on Next.js App Router with React 19 and Tailwind CSS v4, it pairs scroll-reveal motion and animated stat counters with JSON-LD structured data and a sitemap for search visibility. A modular, centrally managed content structure keeps updates simple, so prospective clients can gauge the company's scale, vehicles,  branches, and warehouse capacity."
+      },
+      "tech": [
+        "Next. js",
+        "React. js",
+        "Tailwind CSS"
+      ],
+      "image": "/uploads/pasted-image-1797057828692.webp",
+      "gallery": [
+        {
+          "src": "/uploads/pasted-image-1797057882786.webp",
+          "caption": {
+            "id": "Halaman tentang kami",
+            "en": "About Us Page"
+          }
+        },
+        {
+          "src": "/uploads/pasted-image-1797057956724.webp",
+          "caption": {
+            "id": "Halaman Layanan Kami",
+            "en": "Service Us Page"
+          }
+        }
+      ],
+      "demo": "https://delapandelapanlogistics.com/",
+      "github": "https://github.com/RifkiFiransah/company-profile-88logistics"
+    },
+    {
+      "title": "Simple Point of Sales (POS)",
+      "slug": "simple-point-of-sales",
+      "role": "Web Developer",
+      "description": {
+        "id": "Aplikasi kasir modern untuk tata kelola transaksi penjualan yang dibangun di atas Laravel 12 dengan panel admin Filament v4. Menyediakan pengelolaan produk, transaksi, riwayat penjualan, dan laporan secara real-time dalam satu antarmuka yang bersih dan responsif, membantu pemilik usaha memantau performa bisnis, mempercepat proses transaksi, serta meminimalkan kesalahan pencatatan manual.",
+        "en": "A modern point-of-sale application for managing sales, built on Laravel 12 with a Filament v4 admin panel. It handles products, transactions, sales history, and reports in one clean, responsive interface, helping owners track performance, speed up checkout, and reduce manual bookkeeping errors."
+      },
+      "tech": [
+        "PHP Laravel",
+        "Filament v4",
+        "MySQL",
+        "Tailwind CSS"
+      ],
+      "image": "/uploads/projects/simplepos.webp",
+      "gallery": [
+        {
+          "src": "/uploads/projects/simplepos.webp",
+          "caption": {
+            "id": "Dashboard admin dengan ringkasan penjualan",
+            "en": "Admin dashboard with sales summary"
+          }
+        }
+      ],
+      "demo": "",
+      "github": "https://github.com/RifkiFiransah/Simpel-POS"
     },
     {
       "title": "Smart Irrigation System",
@@ -112,148 +287,6 @@
       ],
       "demo": "",
       "github": ""
-    },
-    {
-      "title": "Simple Point of Sales (POS)",
-      "slug": "simple-point-of-sales",
-      "role": "Web Developer",
-      "description": {
-        "id": "Aplikasi kasir modern untuk tata kelola transaksi penjualan yang dibangun di atas Laravel 12 dengan panel admin Filament v4. Menyediakan pengelolaan produk, transaksi, riwayat penjualan, dan laporan secara real-time dalam satu antarmuka yang bersih dan responsif, membantu pemilik usaha memantau performa bisnis, mempercepat proses transaksi, serta meminimalkan kesalahan pencatatan manual.",
-        "en": "A modern point-of-sale application for managing sales, built on Laravel 12 with a Filament v4 admin panel. It handles products, transactions, sales history, and reports in one clean, responsive interface, helping owners track performance, speed up checkout, and reduce manual bookkeeping errors."
-      },
-      "tech": [
-        "PHP Laravel",
-        "Filament v4",
-        "MySQL",
-        "Tailwind CSS"
-      ],
-      "image": "/uploads/projects/simplepos.webp",
-      "gallery": [
-        {
-          "src": "/uploads/projects/simplepos.webp",
-          "caption": {
-            "id": "Dashboard admin dengan ringkasan penjualan",
-            "en": "Admin dashboard with sales summary"
-          }
-        }
-      ],
-      "demo": "",
-      "github": "https://github.com/RifkiFiransah/Simpel-POS"
-    },
-    {
-      "title": "Portal Desa Parakan",
-      "slug": "portal-desa-parakan",
-      "role": "Web Developer",
-      "description": {
-        "id": "Portal resmi Desa Parakan, Kecamatan Maleber, Kabupaten Kuningan untuk mendorong digitalisasi layanan publik tingkat desa. Menghadirkan publikasi berita kegiatan desa, sistem pengaduan masyarakat secara online, serta informasi layanan yang mudah diakses. Portal ini meningkatkan transparansi birokrasi, mempercepat penyampaian informasi kepada warga, dan memperkuat partisipasi masyarakat dalam pembangunan desa.",
-        "en": "The official portal for Parakan Village, Maleber District, Kuningan Regency, built to digitise public services at village level. It publishes village news, runs an online complaint channel, and makes service information easy to reach, improving transparency and resident participation."
-      },
-      "tech": [
-        "PHP Laravel",
-        "MySQL",
-        "Bootstrap"
-      ],
-      "image": "/uploads/projects/beparakan.webp",
-      "gallery": [
-        {
-          "src": "/uploads/projects/feparakan.webp",
-          "caption": {
-            "id": "Halaman publik desa",
-            "en": "Village public page"
-          }
-        },
-        {
-          "src": "/uploads/projects/beparakan.webp",
-          "caption": {
-            "id": "Dashboard admin berita dan pengaduan",
-            "en": "Admin dashboard for news and complaints"
-          }
-        }
-      ],
-      "demo": "",
-      "github": "https://github.com/RifkiFiransah/Portal-Parakan"
-    },
-    {
-      "title": "Sistem Informasi Manajemen Bantuan Pangan (SIMBA)",
-      "slug": "sistem-informasi-manajemen-bantuan-pangan",
-      "role": "Full-Stack Web Developer",
-      "description": {
-        "id": "Sistem informasi manajemen bantuan pangan berbasis web untuk mengelola distribusi logistik end-to-end di PT Delapan Delapan Logistics, mencakup master data kantor, gudang, armada, dan driver, penerbitan Work Order (WO) serta dokumen SPM, pencatatan realisasi, rekap, target penyaluran, absensi, hingga laporan harian. Dibangun dengan React.js di sisi klien dan RESTful API Node.js (Express.js) dengan autentikasi JWT serta basis data MySQL melalui Sequelize, sistem menerapkan lima tingkat peran pengguna dan pemindaian QR agar setiap transaksi tervalidasi. Dasbor real-time dan ekspor Excel/PDF membantu tim operasional memantau kinerja penyaluran, mempercepat pelaporan, dan menekan kesalahan pencatatan manual.",
-        "en": "A web-based food aid management information system that runs logistics distribution end to end at PT Delapan Delapan Logistics, from offices, warehouses, fleets, and drivers to work orders, SPM documents, distribution realisation, targets, attendance, and daily reports. A React.js client talks to a Node.js (Express.js) REST API with JWT authentication and a MySQL database via Sequelize, with five role-based access levels and QR scanning to keep every transaction verified. Real-time dashboards plus Excel and PDF exports help operations teams track performance, speed up reporting, and cut manual entry errors."
-      },
-      "tech": [
-        "React.js",
-        "Node.js (Express.js)",
-        "MySQL",
-        "RESTful API"
-      ],
-      "image": "/uploads/pasted-image-1797055776892.webp",
-      "gallery": [
-        {
-          "src": "/uploads/pasted-image-1797055835299.webp",
-          "caption": {
-            "id": "Dasbor pemantauan realisasi dan kinerja penyaluran",
-            "en": "Distribution realisation and performance dashboard"
-          }
-        },
-        {
-          "src": "/uploads/pasted-image-1797055926642.webp",
-          "caption": {
-            "id": "Halaman working order dan pencatatan Surat Perintah Muat (SPM)",
-            "en": "Work order and SPM document page"
-          }
-        }
-      ],
-      "demo": "https://simba.delapandelapanlogistics.com",
-      "github": "https://github.com/RifkiFiransah/simba-web"
-    },
-    {
-      "title": "KASMA (Kas dan Manajemen Keuangan)",
-      "slug": "kasma-kas-dan-manajemen-keuangan",
-      "role": "Fullstack Developer",
-      "description": {
-        "id": "Aplikasi operasional berbasis web untuk Kas Jalan dan Tim Operasional guna menghitung estimasi keuangan per armada sekaligus mencatat pengeluaran harian, dibangun dengan React.js di sisi frontend serta Node.js/Express.js dan MySQL di backend melalui RESTful API, sehingga pencatatan kas jalan dan upload checker armada—solar, kebersihan, dan pengecekan sparepart mesin—langsung terkonversi menjadi laporan keuangan yang konsisten",
-        "en": "An operational web application for field cashiers and the operations team to estimate per-fleet expenses while logging daily spending. Built with React.js on the frontend and Node.js/Express.js with MySQL on the backend over a RESTful API, it turns field cash records and routine vehicle check-ins—fuel, cleanliness, and engine spare-part inspections—into consistent financial reports"
-      },
-      "tech": [
-        "React. js",
-        "Node. js (Express js)",
-        "MySQL",
-        "Resful API"
-      ],
-      "image": "/uploads/pasted-image-1797056750363.webp",
-      "gallery": [
-        {
-          "src": "/uploads/pasted-image-1797056799643.webp",
-          "caption": {
-            "id": "Halaman PO dan kas jalan setiap sopir yang tersedia",
-            "en": "PO and travel allowance pages for each available driver"
-          }
-        },
-        {
-          "src": "/uploads/pasted-image-1797056972057.webp",
-          "caption": {
-            "id": "Detail kas jalan dan po setiap supir",
-            "en": "Breakdown of cash on hand and purchase orders for each driver"
-          }
-        },
-        {
-          "src": "/uploads/pasted-image-1797057073983.webp",
-          "caption": {
-            "id": "Halaman pengecekan armada oleh Tim Opersional",
-            "en": "Fleet Check Page by the Operations Team"
-          }
-        },
-        {
-          "src": "/uploads/pasted-image-1797057154452.webp",
-          "caption": {
-            "id": "Detail halaman pengecekan armada",
-            "en": "Fleet Check Detail Page"
-          }
-        }
-      ],
-      "demo": "https://kasma.delapandelapanlogistics.com/",
-      "github": "https://github.com/RifkiFiransah/kasmav2-web"
     }
   ]
 }
