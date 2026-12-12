@@ -1,4 +1,4 @@
-export const SITE_URL = "https://rifkifiransah.vercel.app";
+export const SITE_URL = "https://rifkifiransah.netlify.app";
 
 export function siteBase() {
   if (typeof window === "undefined") return SITE_URL;
