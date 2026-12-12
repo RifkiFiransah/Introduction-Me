@@ -172,6 +172,40 @@
       ],
       "demo": "",
       "github": "https://github.com/RifkiFiransah/Portal-Parakan"
+    },
+    {
+      "title": "Sistem Informasi Manajemen Bantuan Pangan (SIMBA)",
+      "slug": "sistem-informasi-manajemen-bantuan-pangan",
+      "role": "Full-Stack Web Developer",
+      "description": {
+        "id": "Sistem informasi manajemen bantuan pangan berbasis web untuk mengelola distribusi logistik end-to-end di PT Delapan Delapan Logistics, mencakup master data kantor, gudang, armada, dan driver, penerbitan Work Order (WO) serta dokumen SPM, pencatatan realisasi, rekap, target penyaluran, absensi, hingga laporan harian. Dibangun dengan React.js di sisi klien dan RESTful API Node.js (Express.js) dengan autentikasi JWT serta basis data MySQL melalui Sequelize, sistem menerapkan lima tingkat peran pengguna dan pemindaian QR agar setiap transaksi tervalidasi. Dasbor real-time dan ekspor Excel/PDF membantu tim operasional memantau kinerja penyaluran, mempercepat pelaporan, dan menekan kesalahan pencatatan manual.",
+        "en": "A web-based food aid management information system that runs logistics distribution end to end at PT Delapan Delapan Logistics, from offices, warehouses, fleets, and drivers to work orders, SPM documents, distribution realisation, targets, attendance, and daily reports. A React.js client talks to a Node.js (Express.js) REST API with JWT authentication and a MySQL database via Sequelize, with five role-based access levels and QR scanning to keep every transaction verified. Real-time dashboards plus Excel and PDF exports help operations teams track performance, speed up reporting, and cut manual entry errors."
+      },
+      "tech": [
+        "React.js",
+        "Node.js (Express.js)",
+        "MySQL",
+        "RESTful API"
+      ],
+      "image": "/uploads/pasted-image-1797055776892.webp",
+      "gallery": [
+        {
+          "src": "/uploads/pasted-image-1797055835299.webp",
+          "caption": {
+            "id": "Dasbor pemantauan realisasi dan kinerja penyaluran",
+            "en": "Distribution realisation and performance dashboard"
+          }
+        },
+        {
+          "src": "/uploads/pasted-image-1797055926642.webp",
+          "caption": {
+            "id": "Halaman working order dan pencatatan Surat Perintah Muat (SPM)",
+            "en": "Work order and SPM document page"
+          }
+        }
+      ],
+      "demo": "https://simba.delapandelapanlogistics.com",
+      "github": "https://github.com/RifkiFiransah/simba-web"
     }
   ]
 }
